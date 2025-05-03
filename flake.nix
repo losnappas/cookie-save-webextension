@@ -51,7 +51,7 @@
               nil
               pnpm
               nodejs
-              typescript-language-server
+              vtsls
               vscode-langservers-extracted
               package-version-server
               just

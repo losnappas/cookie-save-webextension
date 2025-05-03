@@ -11,7 +11,6 @@
     "package": "plasmo package --target=firefox-mv2 && git archive --format=zip --output=build/archive.zip main"
   },
   "dependencies": {
-    "@react-hookz/web": "^25.1.0",
     "plasmo": "0.90.3",
     "react": "18.2.0",
     "react-dom": "18.2.0",

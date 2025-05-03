@@ -60,23 +60,6 @@ browser.cookies.onChanged.addListener((changeInfo) => {
   }
 })
 
-browser.browserAction.onClicked.addListener(async () => {
-  const tabs = await browser.tabs.query({ active: true, currentWindow: true })
-  const currentTab = tabs[0]
-  const url = currentTab.url
-  if (!currentTab || !currentTab.url) {
-    console.error("No current tab or URL found.")
-    return
-  }
-
-  const cookies = await browser.cookies.getAll({
-    url: currentTab.url,
-    storeId: currentTab.cookieStoreId,
-    session: false
-  })
-  cookies.forEach((c) => storeCookie(c))
-})
-
 async function storeCookie(cookie: browser.Cookies.Cookie) {
   if (cookie.storeId === "firefox-default") {
     return
